@@ -1,156 +1,231 @@
-# Password Strength Checker
+Password Strength Checker
 
-## 1. Project Overview
+Introduction
 
-The Password Strength Checker is a Python application designed to evaluate the strength of passwords based on different security criteria.
+I have created a password strength checker programme, with Python. The programme assesses the strength of a password. An important goal for this project was to help people recognise the benefits of strong passwords and to highlight poor password practice.
 
-The application analyses password length, character types, common passwords and predictable character sequences to calculate a strength score.
+Whilst passwords are an essential element of online security, many people use weak, and/or easily guessed passwords. These can then become vulnerable to unauthorised access.
 
-The project includes two interfaces:
-- A Command-Line Interface (CLI).
-- A Graphical User Interface (GUI) developed using Python Tkinter.
+By assessing various aspects of a password, my programme assigns a password a score dependent on how secure it is.
 
-## 2. Project Features
+My password strength checker can be accessed via both a Command Line Interface (CLI) and Graphical User Interface (GUI). Both interfaces utilise the same password assessment functionality.
 
-- Checks password length.
-- Identifies uppercase and lowercase letters.
-- Detects numbers and special characters.
-- Identifies commonly used passwords.
-- Detects predictable character sequences such as `abc` and `1234`.
-- Calculates a numerical password score.
-- Classifies passwords as Weak, Medium or Strong.
-- Provides a graphical interface using Tkinter.
-- Updates password strength automatically as the user types.
-- Allows users to show or hide their passwords.
-- Includes a clear button to reset the input.
+Project Objectives
 
-## 3. Technologies Used
+To create a password strength checker.
 
-- **Python:** Main programming language.
-- **Tkinter:** Used to develop the graphical user interface.
-- **Git:** Used for version control.
-- **GitHub:** Used to store and manage the project repository.
+To assess a password by assessing its length and composition.
 
-## 4. Project Structure
+To recognise commonly used passwords and obvious patterns.
+
+To assign a score to a password.
+
+To categorise passwords as Weak, Medium or Strong.
+
+To create a GUI to facilitate programme usage.
+
+To implement and exhibit good programming practice including modularity.
+
+To test my programme using varying passwords.
+
+Technologies
+
+Python was my primary programming language. Python has in-built functionality for assessing character type, manipulating strings and performing mathematical operations.
+
+Tkinter is a recognised Python library which I utilised to construct my GUI. It has a range of widgets including buttons, labels, tick boxes and a password entry box.
+
+Git was implemented for version control so that I could monitor and manage alterations to my programme.
+
+GitHub was then used to provide remote storage for my code. This made management, and sharing of my source code simpler.
+
+Visual Studio Code was my integrated development environment. It was used to write, edit and execute Python code and to debug.
+
+Project Structure
+
+My programme comprises of three Python files.
 
 ```text
+
 Password Checker/
+
 │
+
 ├── password_logic.py
+
 ├── password_checker.py
+
 ├── password_checker_gui.py
+
 └── README.md
+
 ```
 
-### File Descriptions
+password_logic.py
 
-**password_logic.py**
+This file holds the core of my programme’s password assessment functionality. It contains a constant list of common passwords and common patterns. Two key functions included within this file are calculate_score() and get_strength().
 
-Contains the main password evaluation logic, including:
-- COMMON_PASSWORDS
-- SEQUENCES
-- calculate_score()
-- get_strength()
+The calculate_score() function assesses a password and assigns it a score. The get_strength() function analyses this score to decide if a password is Weak, Medium or Strong.
 
-**password_checker.py**
+password_checker.py
 
-Provides the command-line version of the application. It accepts a password through terminal input and displays the score and strength.
+This file facilitates the CLI interface. It involves prompting the user for a password. It then accesses the password assessment functions in password_logic.py and outputs the password score and strength to the terminal.
 
-**password_checker_gui.py**
+password_checker_gui.py
 
-Contains the graphical version of the application. It provides password input, live strength checking, password visibility controls and a clear button.
+This file was created using Tkinter and implements the GUI interface. Users are able to type in a password and instantly obtain feedback regarding its strength.
 
-## 5. Password Scoring System
+Password Assessment and Scoring
 
-The application uses a point-based scoring system.
+My programme assigns my password assessment system a scoring mechanism. Before applying any deductions, a maximum score of 6 can be attained.
 
-| Criteria | Points |
-|---|---:|
-| Password has at least 8 characters | +1 |
-| Password has at least 12 characters | +1 |
-| Contains uppercase letters | +1 |
-| Contains lowercase letters | +1 |
-| Contains numbers | +1 |
-| Contains special characters | +1 |
-| Matches a common password entry | -2 |
-| Contains an obvious sequence | -1 |
+Password scoring is as follows:
 
-The maximum possible score is 6 before penalties. Penalties can reduce the score below zero.
+Password criterion Awarded points
 
-### Password Strength Classification
+Password is 8 or more characters long +1
 
-| Score | Strength |
-|---|---|
-| 0–2 | Weak |
-| 3–4 | Medium |
-| 5–6 | Strong |
+Password is 12 or more characters long +1
 
-## 6. Installation and Requirements
+Password has upper-case characters +1
 
-The project requires Python 3 installed on your computer.
+Password has lower-case characters +1
 
-Tkinter is included with standard Windows Python installations.
+Password has numerical values +1
 
-No additional third-party Python packages are required.
+Password has special characters +1
 
-## 7. How to Run the Application
+Password is a common password -2
 
-### Command-Line Version
+Password has an obvious pattern -1
 
-Open your terminal in the project folder and run:
+Each criterion is analysed and assessed in isolation. For instance, if a password has upper-case, lower-case, numerical and special characters in it then it will gain a point for each of these.
 
+Furthermore, extra points can be gained for long passwords. Passwords which are 12 characters or longer can achieve two of these points.
 
-Enter a password when prompted. The application will calculate and display its score and strength.
+Common Password Recognition
 
-### Graphical User Interface
+Within my programme I have included a list of common passwords such as:
 
-Run the following command:
+password
 
-The graphical application will open in a separate window.
+123456
 
-Enter a password to see its strength update automatically.
+12345678
 
-## 8. Testing
+qwerty
 
-The application can be tested using different password combinations, including:
+admin
 
-- `password`
-- `Tr0ub4dor&3`
-- `password123`
-- `abc12345678XYZ!`
+Should a password include one of these then my programme will apply a 2 point deduction.
 
-Testing helps verify the scoring calculations, password classification and GUI functionality.
+This is intended to dissuade people from using easily guessed passwords, despite these passwords also possibly comprising of varied character types.
 
-Additional tests include checking the show/hide password feature and the clear button.
+Pattern Recognition
 
-## 9. Code Design
+My programme also recognises common password patterns such as: abc, 1234, abcd and qwerty.
 
-The project follows a modular programming approach.
+Whereas a password includes one, or more, of these patterns, my programme will apply a 1 point deduction. Only one point will be taken off, irrespective of how many patterns are identified in a password.
 
-The password evaluation functions are stored separately in `password_logic.py` and imported into both the command-line and graphical applications.
+Password Strength Categorisation
 
-This reduces code duplication, improves maintainability and allows the same password evaluation rules to be reused across different interfaces.
+Following password scoring, my programme categorises a password as Weak, Medium or Strong.
 
-The application also uses a main guard (`if __name__ == "__main__":`) to prevent the main program from executing automatically when its modules are imported.
+Score Category
 
-## 10. Limitations
+0-2 Weak
 
-- The application uses a basic point-based scoring method.
-- Its common-password list contains only a small selection of passwords.
-- It does not check passwords against external databases or leaked-password services.
-- A high score does not guarantee that a password is completely secure.
+3-4 Medium
 
-## 11. Future Improvements
+5-6 Strong
 
-Possible future improvements include:
-- Expanding the common-password database.
-- Adding automated unit tests.
-- Improving the graphical interface design.
-- Adding a password generator.
-- Introducing more advanced password security checks.
+Negative scores are also deemed Weak.
 
-## 12. Author
+Typically, Weak passwords lack sufficient length and/or exhibit easily guessable features. Medium passwords partially conform to password assessment criteria and so can be further strengthened. On the other hand, Strong passwords largely, if not completely, satisfy password assessment criteria and are not heavily penalised.
 
-**Project:** Password Strength Checker  
-**Language:** Python  
-**Interface:** Command-Line and Graphical User Interface
+It should be noted that my password categorisations are based upon my scoring system and do not formally certify a password’s security.
+
+Graphical User Interface
+
+Python’s Tkinter was used to construct my GUI and thus facilitate programme usage.
+
+My GUI includes:
+
+Password Entry Box – for password input.
+
+Show Password Tick Box – to enable or disable password visibility.
+
+Password Check Button – to manually initiate password assessment.
+
+Password Score – to display a password’s numerical score.
+
+Password Strength – to show a password’s category. Weak passwords are shown in red, Medium passwords in orange and Strong passwords in green.
+
+Clear Button – to clear password and result information.
+
+Furthermore, my GUI also employs a StringVar and trace_add() functionality. This enables my programme to automatically re-analyse and re-categorise a password as a person inputs or deletes characters.
+
+Modularity and Code Re-usability
+
+My programme was designed so that my password assessment functionality was separated from my interfaces.
+
+Rather than duplicating password assessment functions in different files, my programme utilises one central module known as password_logic.py.
+
+Both my CLI and GUI then access the functions in this file.
+
+```python
+
+from password_logic import calculate_score, get_strength
+
+```
+
+This method helps to avoid code replication and enhances programme manageability. Should my password assessment criteria require amendment, I would simply modify my password_logic.py file.
+
+My programme has also implemented Python’s main guard:
+
+```python
+
+if __name__ == "__main__":
+
+```
+
+This ensures that my programme’s main is not automatically executed when my programme’s functions are imported into another Python file.
+
+Testing and Evaluation
+
+It is crucial that I test my programme so that my password assessment functionality is functioning appropriately and that my GUI behaves as intended.
+
+Below is a selection of test passwords together with their anticipated scores:
+
+Test password Anticipated score Password category
+
+password 0 Weak
+
+Tr0ub4dor&3 5 Strong
+
+password123 1 Weak
+
+abc12345678XYZ! 3 Medium
+
+In addition, my GUI should be tested to ensure that the password strength is instantly and accurately updated as characters are added to or deleted from a password.
+
+Manual testing can also be undertaken to ensure that my Show Password tick box successfully enables and disables password visibility and that my Clear button effectively clears both password and result information.
+
+As my CLI and GUI access identical password assessment functions, they should both assign the same score to a given password.
+
+Limitations
+
+Whilst my programme does offer basic password assessment functionality, there are areas that could be enhanced.
+
+Primarily, my list of common passwords is not extensive and does not fully encompass all frequently used passwords. My scoring system is also relatively basic and does not assess how long it might take to guess a password.
+
+Moreover, my programme does not interface with external password databases and so cannot investigate whether or not a password has been involved in a previous data leak.
+
+Consequently, my password category information should be considered as instructive rather than as a definitive indicator of a password’s security.
+
+Conclusion
+
+This project has illustrated how Python can be used to construct an applicable programme. It has integrated password assessment, modularity, GUI creation and version control. By isolating my password assessment functionality from my interfaces, I have been able to both better structure my programme and re-use my code.
+
+Creating both a CLI and GUI has also highlighted my capacity to establish differing interfaces based upon a common programming foundation.
+
+In summary, I have therefore obtained hands-on experience of Python programming, problem solving, testing and programme creation.
